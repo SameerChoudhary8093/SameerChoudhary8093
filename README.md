@@ -31,13 +31,23 @@ I turn Figma designs into responsive websites and build tools for teams that wor
 
 ## Trophies and achievements
 
-![GitHub achievements and animated contribution snake](achievements.svg)
+🏆 **Pair Extraordinaire** · **YOLO** · **Quickdraw**
 
+<!-- activity:start -->
 ## GitHub statistics
 
-![Public contributions, streaks and activity breakdown through December 29, 2026](stats.svg)
+**Explore by year**   [2026](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2026.md)   ·   [2025](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2025.md)   ·   [2024](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2024.md)   ·   [2023](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2023.md)
 
-![Monthly public GitHub contributions and repository languages, December 2026 snapshot](activity-2026.svg)
+![Public contributions and streaks](years/summary.svg)
+
+[![Monthly contributions and animated snake](years/2026.svg)](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2026.md)
+
+![Contribution types for 2026](years/2026-mix.svg)
+
+![Primary languages](years/languages.svg)
+
+Updated automatically every six hours from GitHub’s public data. [Latest refresh](https://github.com/SameerChoudhary8093/SameerChoudhary8093/actions/workflows/activity.yml)
+<!-- activity:end -->
 
 ## Have a project in mind?
 
