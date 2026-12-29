@@ -42,11 +42,13 @@ I turn Figma designs into responsive websites and build tools for teams that wor
 
 [![Monthly contributions and animated snake](years/2026.svg?v=521)](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2026.md)
 
+The breakdown below excludes contributions whose type GitHub keeps private.
+
 ![Contribution types for 2026](years/2026-mix.svg?v=521)
 
 ![Primary languages](years/languages.svg)
 
-Updated automatically every six hours from GitHub’s public data. [Latest refresh](https://github.com/SameerChoudhary8093/SameerChoudhary8093/actions/workflows/activity.yml)
+Scheduled to refresh every six hours from GitHub’s contribution calendar. [Latest refresh](https://github.com/SameerChoudhary8093/SameerChoudhary8093/actions/workflows/activity.yml)
 <!-- activity:end -->
 
 ## Have a project in mind?

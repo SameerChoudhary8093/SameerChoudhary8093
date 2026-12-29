@@ -17,6 +17,7 @@ base = f'https://github.com/{user}'
 query = """query($start:DateTime!, $end:DateTime!) {
  user(login:"SameerChoudhary8093") {
   contributionsCollection(from:$start,to:$end) {
+   restrictedContributionsCount
    totalCommitContributions totalPullRequestContributions
    totalIssueContributions totalPullRequestReviewContributions
    contributionCalendar {totalContributions weeks {contributionDays {date contributionCount}}}
@@ -98,9 +99,11 @@ def draw(year, days, mix):
 
 
 all_days = {}
+private_counts = {}
 for year in years:
     result = api('graphql','-f','query='+query,'-f',f'start={year}-01-01T00:00:00Z','-f',f'end={year}-12-31T23:59:59Z')
     obj = result['data']['user']['contributionsCollection']
+    private_counts[year] = obj["restrictedContributionsCount"]
     days = {dt.date.fromisoformat(d['date']):d['contributionCount'] for w in obj['contributionCalendar']['weeks'] for d in w['contributionDays'] if d['date'].startswith(str(year)) and d['date']<=str(today)}
     if sum(days.values()) != obj['contributionCalendar']['totalContributions']:
         raise ValueError(f"Incomplete daily contribution data for {year}")
@@ -112,7 +115,8 @@ repos = api(f'users/{user}/repos?type=owner&per_page=100','--paginate','--slurp'
 langs = Counter(r['language'] for page in repos for r in page if r['language'] and not r['fork'] and not r['private'])
 best, run = streak([all_days[k] for k in sorted(all_days)])
 year_total = sum(v for date,v in all_days.items() if date.year == today.year)
-body = text(480,40,'GitHub contributions visible on my public profile',22)
+scope = 'Public + anonymized private contributions' if any(private_counts.values()) else 'Public contributions'
+body = text(480,40,scope,22)
 for x,n,label in [(120,year_total,str(today.year)+' to date'),(360,sum(all_days.values()),'Since Sep 2023'),(600,run,'Current streak · days'),(840,best,'Best streak · days')]:
     body += text(x,108,n,44,lime)+text(x,146,label)
 body += text(480,192, 'Through '+today.strftime('%d %b %Y'), 15)
@@ -132,6 +136,8 @@ for y in years:
 
 ![Monthly activity and animated contribution calendar]({y}.svg?v={sum(v for d,v in all_days.items() if d.year == y)})
 
+The breakdown below excludes contributions whose type GitHub keeps private.
+
 ![Contribution types]({y}-mix.svg)
 
 [Explore {y} on GitHub]({base}?tab=overview&from={y}-12-01&to={y}-12-31) · [Back to profile]({base})
@@ -144,11 +150,13 @@ section = f"""## GitHub statistics
 
 [![Monthly contributions and animated snake](years/{today.year}.svg?v={year_total})]({base}/{user}/blob/main/years/{today.year}.md)
 
+The breakdown below excludes contributions whose type GitHub keeps private.
+
 ![Contribution types for {today.year}](years/{today.year}-mix.svg?v={year_total})
 
 ![Primary languages](years/languages.svg)
 
-Updated automatically every six hours from GitHub’s public data. [Latest refresh]({base}/{user}/actions/workflows/activity.yml)
+Scheduled to refresh every six hours from GitHub’s contribution calendar. [Latest refresh]({base}/{user}/actions/workflows/activity.yml)
 """
 path = Path('README.md')
 a,b = '<!-- activity:start -->','<!-- activity:end -->'
