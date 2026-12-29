@@ -1,6 +1,6 @@
 ![Sameer Choudhary — AI Engineer and Full Stack Developer](linkedin-ai.png)
 
-![Web development and automation](intro.svg)
+<p align="center"><img src="intro.svg?v=2" width="460" alt="Hello, I’m Sameer Choudhary. A Full-Stack Developer and AI &amp; Automation Enthusiast."></p>
 
 ![Visitors](https://komarev.com/ghpvc/?username=SameerChoudhary8093&label=Visitors&color=57a636&style=flat)
 

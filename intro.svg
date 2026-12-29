@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="46" viewBox="0 0 960 46"><rect width="960" height="46" rx="8" fill="#101418"/><g font-family="monospace" font-size="20" fill="#c1fc59" text-anchor="middle"><text x="480" y="30">Figma to code · Web applications<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.44;.5;.94;1" dur="9s" repeatCount="indefinite"/></text><text x="480" y="30" opacity="0">API integration · Data automation<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.44;.5;.94;1" dur="9s" repeatCount="indefinite"/></text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="46" viewBox="0 0 460 46">
+  <title>Sameer Choudhary · Full-Stack Developer · AI and Automation Enthusiast</title>
+  <g fill="#159edb" font-family="ui-monospace, Menlo, monospace" font-size="21">
+    <defs><clipPath id="reveal0"><rect x="8" width="442" height="46">
+      <animate attributeName="width" calcMode="discrete" values="0;14;28;42;56;70;84;98;112;126;140;154;168;182;196;210;224;238;252;266;280;294;308;322;336;350;364;378;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;392;378;364;350;336;322;308;294;280;266;252;238;224;210;196;182;168;154;140;126;112;98;84;70;56;42;28;14;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" dur="12s" repeatCount="indefinite"/>
+    </rect></clipPath></defs>
+      <text x="8" clip-path="url(#reveal0)" y="30" textLength="392" lengthAdjust="spacingAndGlyphs">Hello, I’m Sameer Choudhary.</text>
+
+    <defs><clipPath id="reveal1"><rect x="8" width="0" height="46">
+      <animate attributeName="width" calcMode="discrete" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;14;28;42;56;70;84;98;112;126;140;154;168;182;196;210;224;238;252;266;280;294;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;308;294;280;266;252;238;224;210;196;182;168;154;140;126;112;98;84;70;56;42;28;14;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" dur="12s" repeatCount="indefinite"/>
+    </rect></clipPath></defs>
+      <text x="8" clip-path="url(#reveal1)" y="30" textLength="308" lengthAdjust="spacingAndGlyphs">A Full-Stack Developer</text>
+
+    <defs><clipPath id="reveal2"><rect x="8" width="0" height="46">
+      <animate attributeName="width" calcMode="discrete" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;14;28;42;56;70;84;98;112;126;140;154;168;182;196;210;224;238;252;266;280;294;308;322;336;350;364;378;392;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;406;392;378;364;350;336;322;308;294;280;266;252;238;224;210;196;182;168;154;140;126;112;98;84;70;56;42;28;14;0" dur="12s" repeatCount="indefinite"/>
+    </rect></clipPath></defs>
+      <text x="8" clip-path="url(#reveal2)" y="30" textLength="406" lengthAdjust="spacingAndGlyphs">An AI &amp; Automation Enthusiast</text>
+
+  </g>
+</svg>
