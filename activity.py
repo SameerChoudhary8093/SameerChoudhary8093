@@ -19,7 +19,7 @@ query = """query($start:DateTime!, $end:DateTime!) {
   contributionsCollection(from:$start,to:$end) {
    totalCommitContributions totalPullRequestContributions
    totalIssueContributions totalPullRequestReviewContributions
-   contributionCalendar {weeks {contributionDays {date contributionCount}}}
+   contributionCalendar {totalContributions weeks {contributionDays {date contributionCount}}}
   }
  }
 }"""
@@ -102,6 +102,8 @@ for year in years:
     result = api('graphql','-f','query='+query,'-f',f'start={year}-01-01T00:00:00Z','-f',f'end={year}-12-31T23:59:59Z')
     obj = result['data']['user']['contributionsCollection']
     days = {dt.date.fromisoformat(d['date']):d['contributionCount'] for w in obj['contributionCalendar']['weeks'] for d in w['contributionDays'] if d['date'].startswith(str(year)) and d['date']<=str(today)}
+    if sum(days.values()) != obj['contributionCalendar']['totalContributions']:
+        raise ValueError(f"Incomplete daily contribution data for {year}")
     mix = [obj['total'+kind+'Contributions'] for kind in ['Commit','PullRequest','Issue','PullRequestReview']]
     draw(year,days,mix)
     all_days.update(days)
@@ -109,10 +111,12 @@ for year in years:
 repos = api(f'users/{user}/repos?type=owner&per_page=100','--paginate','--slurp')
 langs = Counter(r['language'] for page in repos for r in page if r['language'] and not r['fork'] and not r['private'])
 best, run = streak([all_days[k] for k in sorted(all_days)])
-body = text(480,45,'Public GitHub activity  ·  Sep 2023 – '+today.strftime('%d %b %Y'),21)
-for x,n,label in [(165,sum(all_days.values()),'Contributions'),(480,run,'Current streak · days'),(795,best,'Longest streak · days')]:
-    body += text(x,110,n,44,lime)+text(x,150,label)
-graph('summary.svg',185,body)
+year_total = sum(v for date,v in all_days.items() if date.year == today.year)
+body = text(480,40,'GitHub contributions visible on my public profile',22)
+for x,n,label in [(120,year_total,str(today.year)+' to date'),(360,sum(all_days.values()),'Since Sep 2023'),(600,run,'Current streak · days'),(840,best,'Best streak · days')]:
+    body += text(x,108,n,44,lime)+text(x,146,label)
+body += text(480,192, 'Through '+today.strftime('%d %b %Y'), 15)
+graph('summary.svg',215,body)
 body = text(480,42,'Primary languages · public repositories excluding forks',20)
 for i,(lang,n) in enumerate(sorted(langs.items(),key=lambda a:(-a[1],a[0]))):
     y=86+i*36
@@ -126,7 +130,7 @@ for y in years:
 
 {nav}
 
-![Monthly activity and animated contribution calendar]({y}.svg)
+![Monthly activity and animated contribution calendar]({y}.svg?v={sum(v for d,v in all_days.items() if d.year == y)})
 
 ![Contribution types]({y}-mix.svg)
 
@@ -136,11 +140,11 @@ section = f"""## GitHub statistics
 
 **Explore by year**   {nav}
 
-![Public contributions and streaks](years/summary.svg)
+![Year-to-date and lifetime contributions, current and best streaks](years/summary.svg?v={year_total}-{sum(all_days.values())})
 
-[![Monthly contributions and animated snake](years/{today.year}.svg)]({base}/{user}/blob/main/years/{today.year}.md)
+[![Monthly contributions and animated snake](years/{today.year}.svg?v={year_total})]({base}/{user}/blob/main/years/{today.year}.md)
 
-![Contribution types for {today.year}](years/{today.year}-mix.svg)
+![Contribution types for {today.year}](years/{today.year}-mix.svg?v={year_total})
 
 ![Primary languages](years/languages.svg)
 
