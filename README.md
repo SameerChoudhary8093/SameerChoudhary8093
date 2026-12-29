@@ -2,6 +2,8 @@
 
 ![Web development and automation](intro.svg)
 
+![Visitors](https://komarev.com/ghpvc/?username=SameerChoudhary8093&label=Visitors&color=57a636&style=flat)
+
 I’m Sameer, a freelance developer in Jaipur. I turn Figma designs into responsive websites and build web apps for teams managing recruitment, attendance and reporting.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-c1fc59?style=for-the-badge)](https://tinyurl.com/sameerbuilds) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/thesameer-choudhary/) [![Email](https://img.shields.io/badge/Email-444c56?style=for-the-badge)](mailto:sameerchoudhary8093@gmail.com)
@@ -30,23 +32,8 @@ I’m Sameer, a freelance developer in Jaipur. I turn Figma designs into respons
 **Explore by year**   [2026](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2026.md)   ·   [2025](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2025.md)   ·   [2024](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2024.md)   ·   [2023](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2023.md)
 
 ![Year-to-date and lifetime contributions, current and best streaks](years/summary.svg?v=753-879)
-
-[![Monthly contributions and animated snake](years/2026.svg?v=753)](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2026.md)
-
-<details>
-<summary>Contribution breakdown and repository languages</summary>
-
-GitHub omits private activity types from this breakdown.
-
-![Contribution types for 2026](years/2026-mix.svg?v=753)
-
-![Primary languages](years/languages.svg)
-
-</details>
 <!-- activity:end -->
 
 ## Have a project in mind?
 
 [Send me your brief](mailto:sameerchoudhary8093@gmail.com?subject=Website%20project) with a design or website link, the changes you need and your preferred timeline.
-
-![Visitors](https://komarev.com/ghpvc/?username=SameerChoudhary8093&label=Visitors&color=57a636&style=flat)

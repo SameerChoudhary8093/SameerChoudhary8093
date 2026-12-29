@@ -147,19 +147,6 @@ section = f"""## GitHub activity
 **Explore by year**   {nav}
 
 ![Year-to-date and lifetime contributions, current and best streaks](years/summary.svg?v={year_total}-{sum(all_days.values())})
-
-[![Monthly contributions and animated snake](years/{today.year}.svg?v={year_total})]({base}/{user}/blob/main/years/{today.year}.md)
-
-<details>
-<summary>Contribution breakdown and repository languages</summary>
-
-GitHub omits private activity types from this breakdown.
-
-![Contribution types for {today.year}](years/{today.year}-mix.svg?v={year_total})
-
-![Primary languages](years/languages.svg)
-
-</details>
 """
 path = Path('README.md')
 a,b = '<!-- activity:start -->','<!-- activity:end -->'
