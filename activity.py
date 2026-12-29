@@ -120,7 +120,61 @@ body = text(480,40,scope,22)
 for x,n,label in [(120,year_total,str(today.year)+' to date'),(360,sum(all_days.values()),'Since Sep 2023'),(600,run,'Current streak · days'),(840,best,'Best streak · days')]:
     body += text(x,108,n,44,lime)+text(x,146,label)
 body += text(480,192, 'Through '+today.strftime('%d %b %Y'), 15)
-graph('summary.svg',215,body)
+
+
+def summary_snake(days):
+    first = today.replace(month=1, day=1)
+    start = first - dt.timedelta(days=(first.weekday()+1) % 7)
+    weeks = (first.replace(month=12, day=31)-start).days // 7 + 1
+    left = (960 - weeks*17 + 4)//2
+    top = 222
+    colors = ['#161b22','#0e4429','#006d32','#26a641','#39d353']
+    grid, route, hits = [], [], {}
+    row = 3
+    # Cross each week once and visit its active days in a continuous path.
+    for w in range(-7, weeks+8):
+        active = []
+        for r in range(7):
+            day = start + dt.timedelta(days=7*w+r)
+            if day not in days:
+                continue
+            n = days[day]
+            grid.append((w,r,day,n))
+            if n:
+                active.append(r)
+        route.append((w,row))
+        if active:
+            lo, hi = min(row,active[0]), max(row,active[-1])
+            target = hi if hi-row >= row-lo else lo
+            step = 1 if target > row else -1
+            # Approach the nearer end in the previous column gap if necessary.
+            near = lo if step == 1 else hi
+            if near != row:
+                route.pop()
+                route.extend([(w-.5,row),(w-.5,near),(w,near)])
+            route.extend((w,r) for r in range(near+step,target+step,step))
+            row = target
+    distance = 0
+    for i, point in enumerate(route):
+        if i:
+            distance += sum(abs(a-b) for a,b in zip(point,route[i-1]))
+        hits[point] = distance
+    seconds = distance * .105
+    parts = [f'<clipPath id="grid"><rect x="{left-2}" y="{top-2}" width="{weeks*17}" height="119"/></clipPath><g clip-path="url(#grid)">']
+    for w,r,d,n in grid:
+        color = colors[sum(n>=a for a in (1,3,6,10))]
+        parts.append(f'<rect x="{left+17*w}" y="{top+17*r}" width="13" height="13" rx="3" fill="{color}"><title>{d} · {n}</title>')
+        if n:
+            t = hits[w,r]/distance
+            parts.append(f'<animate attributeName="fill" values="{color};{color};{colors[0]};{colors[0]};{color}" keyTimes="0;{t:.6f};{t+.001:.6f};.993;1" dur="{seconds:.3f}s" repeatCount="indefinite"/>')
+        parts.append('</rect>')
+    path = 'M'+' L'.join(f'{left+17*w},{top+17*r}' for w,r in route)
+    for j,color in enumerate(['#710a78','#810b88','#930d99','#aa18b3','#c42dca','#e760eb']):
+        parts.append(f'<rect width="13" height="13" rx="4" fill="{color}"><animateMotion dur="{seconds:.3f}s" begin="{(5-j)*.105:.3f}s" repeatCount="indefinite" path="{path}"/></rect>')
+    return ''.join(parts)+'</g>'
+
+
+graph('summary.svg',365,body+summary_snake({d:n for d,n in all_days.items() if d.year == today.year}))
 body = text(480,42,'Primary languages · public repositories excluding forks',20)
 for i,(lang,n) in enumerate(sorted(langs.items(),key=lambda a:(-a[1],a[0]))):
     y=86+i*36
@@ -146,7 +200,7 @@ section = f"""## GitHub activity
 
 **Explore by year**   {nav}
 
-![Year-to-date and lifetime contributions, current and best streaks](years/summary.svg?v={year_total}-{sum(all_days.values())})
+![Contribution totals, streaks and animated contribution calendar](years/summary.svg?v={today}-{year_total}-{sum(all_days.values())})
 """
 path = Path('README.md')
 a,b = '<!-- activity:start -->','<!-- activity:end -->'
