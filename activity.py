@@ -142,7 +142,7 @@ The breakdown below excludes contributions whose type GitHub keeps private.
 
 [Explore {y} on GitHub]({base}?tab=overview&from={y}-12-01&to={y}-12-31) · [Back to profile]({base})
 """)
-section = f"""## GitHub statistics
+section = f"""## GitHub activity
 
 **Explore by year**   {nav}
 
@@ -150,13 +150,16 @@ section = f"""## GitHub statistics
 
 [![Monthly contributions and animated snake](years/{today.year}.svg?v={year_total})]({base}/{user}/blob/main/years/{today.year}.md)
 
-The breakdown below excludes contributions whose type GitHub keeps private.
+<details>
+<summary>Contribution breakdown and repository languages</summary>
+
+GitHub omits private activity types from this breakdown.
 
 ![Contribution types for {today.year}](years/{today.year}-mix.svg?v={year_total})
 
 ![Primary languages](years/languages.svg)
 
-Scheduled to refresh every six hours from GitHub’s contribution calendar. [Latest refresh]({base}/{user}/actions/workflows/activity.yml)
+</details>
 """
 path = Path('README.md')
 a,b = '<!-- activity:start -->','<!-- activity:end -->'
