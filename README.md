@@ -1,4 +1,4 @@
-# Sameer Choudhary
+![Sameer Choudhary — Full Stack Developer](sameer-cover.png)
 
 **Freelance full-stack developer · Jaipur, India**
 
@@ -20,6 +20,8 @@ I turn Figma designs into responsive websites and build tools for teams that wor
 - **Frontend** · React, Next.js, TypeScript, Tailwind CSS
 - **Backend** · Node.js, NestJS, PostgreSQL
 - **Automation** · Python, Playwright
+
+![Monthly public GitHub contributions and repository languages, December 2026 snapshot](activity-2026.svg)
 
 ## Have a project in mind?
 
