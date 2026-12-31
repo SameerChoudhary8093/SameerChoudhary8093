@@ -29,9 +29,9 @@ I’m Sameer, a freelance developer in Jaipur. I turn Figma designs into respons
 <!-- activity:start -->
 ## GitHub activity
 
-**Explore by year**   [2026](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2026.md)   ·   [2025](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2025.md)   ·   [2024](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2024.md)   ·   [2023](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2023.md)
+**Explore by year**   [2027](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2027.md)   ·   [2026](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2026.md)   ·   [2025](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2025.md)   ·   [2024](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2024.md)   ·   [2023](https://github.com/SameerChoudhary8093/SameerChoudhary8093/blob/main/years/2023.md)
 
-![Contribution totals, streaks and animated contribution calendar](years/summary.svg?v=2026-12-31-756-882)
+![Contribution totals, streaks and animated contribution calendar](years/summary.svg?v=2027-01-01-0-882)
 <!-- activity:end -->
 
 ## Have a project in mind?
